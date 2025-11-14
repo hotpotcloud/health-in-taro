@@ -1,0 +1,209 @@
+@import '../../styles/variables.scss';
+@import '../../styles/animations.scss';
+
+.diet-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding-bottom: 140rpx;
+
+  // iOS 26 风格的 Tabs
+  .meal-tabs {
+    display: flex;
+    background: var(--bg-card);
+    padding: 8rpx;
+    margin: 16rpx;
+    border-radius: 20rpx;
+    box-shadow: var(--shadow-sm);
+
+    .tab {
+      flex: 1;
+      text-align: center;
+      padding: 16rpx 24rpx;
+      border-radius: 16rpx;
+      font-size: $font-size-sm;
+      color: var(--text-secondary);
+      font-weight: $font-weight-medium;
+      transition: all 200ms ease;
+
+      &.active {
+        background: var(--color-primary);
+        color: var(--text-inverse);
+        box-shadow: var(--shadow-sm);
+      }
+
+      &:active {
+        transform: scale(0.96);
+      }
+    }
+  }
+
+  .content {
+    padding: 0 32rpx;
+
+    .section {
+      margin-bottom: 32rpx;
+
+      .section-title {
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        color: var(--text-primary);
+        margin-bottom: 16rpx;
+        padding-left: 8rpx;
+      }
+
+      // 食物标签
+      .food-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16rpx;
+
+        .food-tag {
+          padding: 16rpx 32rpx;
+          border-radius: 20rpx;
+          background: var(--bg-card);
+          border: 2rpx solid var(--border-color);
+          font-size: $font-size-sm;
+          color: var(--text-primary);
+          font-weight: $font-weight-medium;
+          transition: all 200ms ease;
+          box-shadow: var(--shadow-xs);
+
+          &.selected {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: var(--text-inverse);
+            box-shadow: var(--shadow-sm);
+          }
+
+          &:active {
+            transform: scale(0.94);
+          }
+        }
+      }
+
+      // 输入卡片
+      .input-card {
+        background: var(--bg-card);
+        border-radius: 20rpx;
+        padding: 24rpx 32rpx;
+        display: flex;
+        align-items: center;
+        gap: 16rpx;
+        box-shadow: var(--shadow-sm);
+
+        .input {
+          flex: 1;
+          font-size: $font-size-sm;
+          color: var(--text-primary);
+          background: transparent;
+
+          &::placeholder {
+            color: var(--text-quaternary);
+          }
+        }
+
+        .calorie-input {
+          flex: 1;
+          font-size: $font-size-sm;
+          color: var(--text-primary);
+          background: transparent;
+
+          &::placeholder {
+            color: var(--text-quaternary);
+          }
+        }
+
+        .unit {
+          font-size: $font-size-sm;
+          color: var(--text-secondary);
+          flex-shrink: 0;
+        }
+
+        .add-btn {
+          background: var(--color-primary);
+          color: var(--text-inverse);
+          padding: 12rpx 32rpx;
+          border-radius: 16rpx;
+          font-size: $font-size-sm;
+          font-weight: $font-weight-bold;
+          flex-shrink: 0;
+
+          &::after {
+            border: none;
+          }
+
+          &:active {
+            opacity: 0.8;
+          }
+        }
+      }
+
+      // 已选择列表
+      .selected-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16rpx;
+
+        .selected-item {
+          display: flex;
+          align-items: center;
+          gap: 12rpx;
+          padding: 12rpx 20rpx;
+          background: var(--selected-bg);
+          border-radius: 16rpx;
+          font-size: $font-size-sm;
+
+          .food-name {
+            color: var(--color-primary);
+            font-weight: $font-weight-medium;
+          }
+
+          .remove {
+            font-size: 40rpx;
+            color: var(--color-primary);
+            font-weight: 300;
+            line-height: 1;
+            cursor: pointer;
+
+            &:active {
+              opacity: 0.6;
+            }
+          }
+        }
+      }
+    }
+  }
+
+  // iOS 风格的保存按钮
+  .save-button-container {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    padding: 16rpx 32rpx 32rpx;
+    background: linear-gradient(to top, var(--bg-primary) 80%, transparent);
+    z-index: 100;
+
+    .save-button {
+      width: 100%;
+      height: 96rpx;
+      background: var(--color-primary);
+      border-radius: $radius-full;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: var(--shadow-lg);
+      transition: all 200ms ease;
+
+      &:active {
+        transform: scale(0.98);
+      }
+
+      .save-text {
+        font-size: $font-size-md;
+        font-weight: $font-weight-bold;
+        color: var(--text-inverse);
+      }
+    }
+  }
+}

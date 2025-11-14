@@ -1,0 +1,204 @@
+@import '../../styles/variables.scss';
+@import '../../styles/animations.scss';
+
+.welcome-page {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80rpx 32rpx 40rpx;
+  position: relative;
+  overflow: hidden;
+
+  // iOS 26 浅色主题
+  &.theme-light {
+    background: linear-gradient(135deg, #007AFF 0%, #34C759 100%);
+    color: var(--text-inverse);
+  }
+
+  // iOS 26 深色主题
+  &.theme-dark {
+    background: linear-gradient(135deg, #0A84FF 0%, #32D74B 100%);
+    // background-color: #007AFF;
+    color: var(--text-inverse);
+  }
+
+  // 背景装饰
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -50%;
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, rgba(255, 255, 255, 0.1) 0%, transparent 70%);
+    animation: rotate 20s linear infinite;
+  }
+
+  @keyframes rotate {
+    from {
+      transform: rotate(0deg);
+    }
+
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .logo-section {
+    text-align: center;
+    margin-top: 80rpx;
+    position: relative;
+    z-index: 1;
+
+    .logo-icon {
+      margin-bottom: 32rpx;
+
+      .icon {
+        display: inline-block;
+        font-size: 120rpx;
+        filter: drop-shadow(0 8rpx 16rpx rgba(0, 0, 0, 0.2));
+      }
+    }
+
+    .app-name {
+      display: block;
+      font-size: 64rpx;
+      font-weight: 700;
+      margin-bottom: 16rpx;
+      letter-spacing: 4rpx;
+      text-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+    }
+
+    .app-name-en {
+      display: block;
+      font-size: 36rpx;
+      font-weight: 300;
+      margin-bottom: 32rpx;
+      opacity: 0.9;
+      letter-spacing: 2rpx;
+    }
+
+    .slogan {
+      display: block;
+      font-size: 28rpx;
+      opacity: 0.85;
+      font-weight: 400;
+    }
+  }
+
+  .features {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 24rpx;
+    width: 100%;
+    max-width: 600rpx;
+    margin: 60rpx 0;
+    position: relative;
+    z-index: 1;
+
+    .feature-item {
+      background: rgba(255, 255, 255, 0.15);
+      backdrop-filter: blur(10rpx);
+      border-radius: $radius-lg;
+      padding: 40rpx 24rpx;
+      text-align: center;
+      border: 2rpx solid rgba(255, 255, 255, 0.2);
+      transition: all $transition-base;
+      cursor: pointer;
+
+      &:active {
+        transform: scale(0.95);
+        background: rgba(255, 255, 255, 0.2);
+      }
+
+      .feature-icon {
+        display: block;
+        font-size: 64rpx;
+        margin-bottom: 16rpx;
+        filter: drop-shadow(0 2rpx 8rpx rgba(0, 0, 0, 0.1));
+      }
+
+      .feature-text {
+        display: block;
+        font-size: 28rpx;
+        font-weight: 500;
+      }
+    }
+  }
+
+  .actions {
+    width: 100%;
+    max-width: 600rpx;
+    position: relative;
+    z-index: 1;
+
+    .start-btn {
+      width: 100%;
+      height: 96rpx;
+      border-radius: $radius-full;
+      font-size: 32rpx;
+      font-weight: 600;
+      margin-bottom: 24rpx;
+      transition: all $transition-base;
+      position: relative;
+      overflow: hidden;
+
+      &::after {
+        border: none;
+      }
+
+      &.primary {
+        background: #fff;
+        color: #667eea;
+        box-shadow: 0 8rpx 24rpx rgba(0, 0, 0, 0.15);
+
+        &:active {
+          transform: scale(0.98);
+          box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.2);
+        }
+      }
+
+      &.secondary {
+        background: transparent;
+        color: #fff;
+        border: 2rpx solid rgba(255, 255, 255, 0.6);
+
+        &:active {
+          transform: scale(0.98);
+          background: rgba(255, 255, 255, 0.1);
+        }
+      }
+    }
+
+    .loading {
+      text-align: center;
+      padding: 40rpx 0;
+      font-size: 28rpx;
+      opacity: 0.9;
+
+      .loading-spinner {
+        width: 48rpx;
+        height: 48rpx;
+        border: 4rpx solid rgba(255, 255, 255, 0.3);
+        border-top-color: #fff;
+        border-radius: 50%;
+        margin: 0 auto 16rpx;
+        animation: spin 1s linear infinite;
+      }
+    }
+  }
+
+  .footer {
+    text-align: center;
+    opacity: 0.6;
+    position: relative;
+    z-index: 1;
+
+    .version {
+      font-size: 24rpx;
+      letter-spacing: 1rpx;
+    }
+  }
+}

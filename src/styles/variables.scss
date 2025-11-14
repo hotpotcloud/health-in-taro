@@ -1,0 +1,134 @@
+// iOS 26 设计系统变量
+
+// 浅色主题（Light Mode）- iOS 26 风格
+:root[data-theme='light'] {
+  // === 基础中性色 Neutral Palette ===
+  --bg-primary: #F8F9FB;           // 云白 Cloud - 主背景
+  --bg-secondary: #FFFFFF;         // 纯白 - 次级背景
+  --bg-card: #FFFFFF;              // 雾白 Fog - 卡片背景
+  --bg-elevated: #FFFFFF;          // 浮层背景
+  --bg-overlay: rgba(0, 0, 0, 0.4); // 遮罩层
+  
+  // === 文字颜色 ===
+  --text-primary: #1C1C1E;         // 主文字（接近黑）
+  --text-secondary: #8E8E93;       // 次要文字（中灰）
+  --text-tertiary: #C7C7CC;        // 辅助文字（浅灰）
+  --text-quaternary: #D1D1D6;      // 占位文字
+  --text-inverse: #FFFFFF;         // 反色文字（用于深色背景）
+  
+  // === 功能色 Functional Colors ===
+  --color-primary: #007AFF;        // 蓝洋 Electric Blue - 主色
+  --color-secondary: #34C759;      // 活力绿 Vital Green - 健康主题
+  --color-success: #0ABF53;        // Mint - 成功
+  --color-warning: #FF9F0A;        // Amber - 警告
+  --color-error: #FF3B30;          // Red System - 错误
+  --color-info: #5AC8FA;           // 信息蓝
+  
+  // === 边框和分割线 ===
+  --border-color: #E3E5E7;         // 雾灰 Mist - 主边框
+  --border-light: #F2F2F7;         // 浅边框
+  --divider: rgba(60, 60, 67, 0.12); // iOS 标准分割线
+  
+  // === 阴影 Soft Shadow ===
+  --shadow-xs: 0 1rpx 2rpx rgba(0, 0, 0, 0.04);
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.06);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.08);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.10);
+  --shadow-xl: 0 16rpx 48rpx rgba(0, 0, 0, 0.12);
+  
+  // === 玻璃态效果 ===
+  --glass-bg: rgba(255, 255, 255, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.3);
+  --blur-amount: 20rpx;
+  
+  // === 交互状态 ===
+  --hover-overlay: rgba(0, 0, 0, 0.04);
+  --active-overlay: rgba(0, 0, 0, 0.08);
+  --selected-bg: rgba(0, 122, 255, 0.1);
+}
+
+// 深色主题（Dark Mode）- iOS 26 风格
+:root[data-theme='dark'] {
+  // === 基础中性色 Neutral Palette ===
+  --bg-primary: #1C1C1E;           // 石墨黑 Graphite - 主背景
+  --bg-secondary: #2C2C2E;         // 深灰 - 次级背景
+  --bg-card: #2C2C2E;              // 卡片背景（比主背景稍亮）
+  --bg-elevated: #3A3A3C;          // 浮层背景（更亮）
+  --bg-overlay: rgba(0, 0, 0, 0.6); // 遮罩层
+  
+  // === 文字颜色 ===
+  --text-primary: #FFFFFF;         // 主文字（纯白）
+  --text-secondary: #98989D;       // 次要文字（中灰）
+  --text-tertiary: #48484A;        // 辅助文字（深灰）
+  --text-quaternary: #3A3A3C;      // 占位文字
+  --text-inverse: #000000;         // 反色文字（用于浅色背景）
+  
+  // === 功能色 Functional Colors ===
+  --color-primary: #0A84FF;        // 蓝洋（深色模式更亮）
+  --color-secondary: #32D74B;      // 活力绿（深色模式更亮）
+  --color-success: #30D158;        // Mint（深色模式）
+  --color-warning: #FF9F0A;        // Amber
+  --color-error: #FF453A;          // Red System（深色模式）
+  --color-info: #64D2FF;           // 信息蓝（深色模式）
+  
+  // === 边框和分割线 ===
+  --border-color: #38383A;         // 主边框
+  --border-light: #2C2C2E;         // 浅边框
+  --divider: rgba(84, 84, 88, 0.6); // iOS 深色模式分割线
+  
+  // === 阴影（深色模式阴影更深） ===
+  --shadow-xs: 0 1rpx 2rpx rgba(0, 0, 0, 0.3);
+  --shadow-sm: 0 2rpx 8rpx rgba(0, 0, 0, 0.4);
+  --shadow-md: 0 4rpx 16rpx rgba(0, 0, 0, 0.5);
+  --shadow-lg: 0 8rpx 24rpx rgba(0, 0, 0, 0.6);
+  --shadow-xl: 0 16rpx 48rpx rgba(0, 0, 0, 0.7);
+  
+  // === 玻璃态效果 ===
+  --glass-bg: rgba(28, 28, 30, 0.7);
+  --glass-border: rgba(255, 255, 255, 0.1);
+  --blur-amount: 20rpx;
+  
+  // === 交互状态 ===
+  --hover-overlay: rgba(255, 255, 255, 0.06);
+  --active-overlay: rgba(255, 255, 255, 0.12);
+  --selected-bg: rgba(10, 132, 255, 0.2);
+}
+
+// 字体系统
+$font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+
+$font-size-xs: 24rpx;     // 12px
+$font-size-sm: 28rpx;     // 14px
+$font-size-md: 32rpx;     // 16px
+$font-size-lg: 36rpx;     // 18px
+$font-size-xl: 48rpx;     // 24px
+$font-size-2xl: 64rpx;    // 32px
+
+$font-weight-normal: 400;
+$font-weight-medium: 500;
+$font-weight-bold: 600;
+
+// 间距系统
+$spacing-xs: 8rpx;        // 4px
+$spacing-sm: 16rpx;       // 8px
+$spacing-md: 32rpx;       // 16px
+$spacing-lg: 48rpx;       // 24px
+$spacing-xl: 64rpx;       // 32px
+$spacing-2xl: 96rpx;      // 48px
+
+// 圆角系统
+$radius-sm: 8rpx;         // 4px
+$radius-md: 16rpx;        // 8px
+$radius-lg: 24rpx;        // 12px
+$radius-xl: 32rpx;        // 16px
+$radius-full: 9999rpx;    // 完全圆形
+
+// 过渡动画
+$transition-fast: 150ms ease;
+$transition-base: 300ms ease;
+$transition-slow: 500ms ease;
+
+// Z-index 层级
+$z-index-dropdown: 1000;
+$z-index-modal: 2000;
+$z-index-toast: 3000;

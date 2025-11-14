@@ -1,0 +1,188 @@
+@import '../../styles/variables.scss';
+
+.weekplan-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: 32rpx;
+  transition: background-color 300ms ease;
+
+  .goals-section,
+  .meal-plan-section,
+  .fridge-section {
+    background: var(--bg-card);
+    border-radius: 28rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 300ms ease;
+
+    .section-title {
+      font-size: 32rpx;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 24rpx;
+    }
+
+    .section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24rpx;
+
+      .add-btn {
+        background: var(--color-primary);
+        color: var(--text-inverse);
+        border-radius: 8rpx;
+        font-weight: 600;
+      }
+    }
+  }
+
+  .goals-section {
+    .goal-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 20rpx 0;
+      border-bottom: 1rpx solid var(--divider);
+
+      &:last-child {
+        border-bottom: none;
+      }
+
+      .goal-label {
+        font-size: 28rpx;
+        color: var(--text-primary);
+      }
+
+      .goal-progress {
+        font-size: 28rpx;
+        font-weight: 600;
+        color: var(--color-primary);
+      }
+    }
+  }
+
+  .meal-plan-section {
+    .meal-input {
+      background: var(--bg-secondary);
+      border-radius: 16rpx;
+      padding: 24rpx;
+      margin-bottom: 24rpx;
+      border: 1rpx solid var(--border-light);
+
+      .weekday-selector {
+        display: flex;
+        gap: 8rpx;
+        margin-bottom: 16rpx;
+
+        .weekday {
+          flex: 1;
+          text-align: center;
+          padding: 12rpx;
+          border-radius: 8rpx;
+          border: 2rpx solid var(--border-color);
+          font-size: 24rpx;
+          color: var(--text-secondary);
+          transition: all 200ms ease;
+
+          &.active {
+            background: var(--color-primary);
+            border-color: var(--color-primary);
+            color: var(--text-inverse);
+          }
+        }
+      }
+
+      .menu-input {
+        width: 100%;
+        border: 2rpx solid var(--border-color);
+        border-radius: 12rpx;
+        padding: 16rpx;
+        font-size: 28rpx;
+        margin-bottom: 16rpx;
+        background: var(--bg-card);
+        color: var(--text-primary);
+
+        &::placeholder {
+          color: var(--text-quaternary);
+        }
+      }
+
+      .input-actions {
+        display: flex;
+        gap: 16rpx;
+        justify-content: flex-end;
+
+        button {
+          border-radius: 8rpx;
+          font-weight: 600;
+        }
+      }
+    }
+
+    .meal-list {
+      .meal-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20rpx 0;
+        border-bottom: 1rpx solid var(--divider);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .weekday {
+          font-size: 24rpx;
+          color: var(--text-secondary);
+          width: 100rpx;
+        }
+
+        .menu {
+          flex: 1;
+          font-size: 28rpx;
+          color: var(--text-primary);
+        }
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--text-secondary);
+        padding: 40rpx 0;
+      }
+    }
+  }
+
+  .fridge-section {
+    .fridge-list {
+      .fridge-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding: 20rpx 0;
+        border-bottom: 1rpx solid var(--divider);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        .food-name {
+          font-size: 28rpx;
+          color: var(--text-primary);
+        }
+
+        .expire-date {
+          font-size: 24rpx;
+          color: var(--text-secondary);
+        }
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--text-secondary);
+        padding: 40rpx 0;
+      }
+    }
+  }
+}

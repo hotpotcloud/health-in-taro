@@ -1,0 +1,75 @@
+@import '../../styles/variables.scss';
+
+.clean-page {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: 32rpx;
+  transition: background-color 300ms ease;
+
+  .task-section {
+    background: var(--bg-card);
+    border-radius: 28rpx;
+    padding: 32rpx;
+    margin-bottom: 24rpx;
+    box-shadow: var(--shadow-sm);
+    transition: background-color 300ms ease;
+
+    .section-title {
+      font-size: 32rpx;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 24rpx;
+    }
+
+    .task-list {
+      .task-item {
+        display: flex;
+        align-items: center;
+        padding: 20rpx 0;
+        border-bottom: 1rpx solid var(--divider);
+
+        &:last-child {
+          border-bottom: none;
+        }
+
+        checkbox {
+          margin-right: 16rpx;
+        }
+
+        .task-name {
+          font-size: 28rpx;
+          color: var(--text-primary);
+        }
+      }
+    }
+  }
+
+  .summary {
+    display: flex;
+    gap: 16rpx;
+
+    .summary-item {
+      flex: 1;
+      background: var(--bg-card);
+      border-radius: 20rpx;
+      padding: 24rpx;
+      text-align: center;
+      box-shadow: var(--shadow-sm);
+      transition: background-color 300ms ease;
+
+      .label {
+        display: block;
+        font-size: 24rpx;
+        color: var(--text-secondary);
+        margin-bottom: 8rpx;
+      }
+
+      .value {
+        display: block;
+        font-size: 32rpx;
+        font-weight: 700;
+        color: var(--color-primary);
+      }
+    }
+  }
+}

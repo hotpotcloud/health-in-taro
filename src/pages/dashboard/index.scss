@@ -1,0 +1,309 @@
+@import '../../styles/variables.scss';
+@import '../../styles/animations.scss';
+
+.dashboard {
+  min-height: 100vh;
+  background: var(--bg-primary);
+  padding: 32rpx 32rpx 120rpx;
+  
+  // iOS 26 风格的头部
+  .header {
+    margin-bottom: 32rpx;
+
+    .date-section {
+      .date {
+        font-size: $font-size-sm;
+        font-weight: $font-weight-medium;
+        color: var(--text-secondary);
+        display: block;
+        margin-bottom: 8rpx;
+      }
+
+      .greeting {
+        font-size: 56rpx;
+        font-weight: $font-weight-bold;
+        color: var(--text-primary);
+        display: block;
+        letter-spacing: -1rpx;
+      }
+    }
+  }
+
+  // iOS 26 风格的进度卡片
+  .completion-card {
+    background: var(--bg-card);
+    border-radius: 28rpx;
+    padding: 48rpx 32rpx;
+    margin-bottom: 32rpx;
+    box-shadow: var(--shadow-sm);
+    display: flex;
+    justify-content: center;
+
+    .progress-ring {
+      position: relative;
+      width: 320rpx;
+      height: 320rpx;
+      margin: 0 auto;
+
+      // 背景圆环
+      .progress-circle-bg {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 24rpx solid var(--border-light);
+        box-sizing: border-box;
+      }
+
+      // 进度圆环
+      .progress-circle-fill {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 24rpx solid var(--color-secondary);
+        border-top-color: transparent;
+        border-left-color: transparent;
+        box-sizing: border-box;
+        transform-origin: center;
+        transition: transform 1s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+
+      .progress-content {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        text-align: center;
+        z-index: 1;
+
+        .percentage {
+          display: block;
+          font-size: 96rpx;
+          font-weight: $font-weight-bold;
+          color: var(--color-secondary);
+          margin-bottom: 8rpx;
+          letter-spacing: -2rpx;
+        }
+
+        .label {
+          font-size: $font-size-sm;
+          color: var(--text-secondary);
+          font-weight: $font-weight-medium;
+        }
+      }
+    }
+  }
+
+  // iOS 26 风格的作息列表
+  .schedule-section {
+    margin-bottom: 32rpx;
+
+    .section-title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: var(--text-primary);
+      margin-bottom: 16rpx;
+      padding-left: 8rpx;
+    }
+
+    .schedule-list {
+      background: var(--bg-card);
+      border-radius: 28rpx;
+      overflow: hidden;
+      box-shadow: var(--shadow-sm);
+
+      .schedule-item {
+        display: flex;
+        align-items: center;
+        padding: 24rpx 32rpx;
+        min-height: 88rpx;
+        transition: background-color 150ms ease;
+
+        &:not(:last-child) {
+          border-bottom: 1rpx solid var(--divider);
+        }
+
+        &:active {
+          background: var(--active-overlay);
+        }
+
+        .time-badge {
+          background: var(--color-primary);
+          color: var(--text-inverse);
+          padding: 8rpx 16rpx;
+          border-radius: 12rpx;
+          margin-right: 16rpx;
+          flex-shrink: 0;
+
+          .time {
+            font-size: $font-size-xs;
+            font-weight: $font-weight-bold;
+          }
+        }
+
+        .event {
+          flex: 1;
+          font-size: $font-size-sm;
+          color: var(--text-primary);
+          font-weight: $font-weight-medium;
+        }
+
+        .check-icon {
+          width: 48rpx;
+          height: 48rpx;
+          border-radius: 50%;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          font-size: 28rpx;
+          border: 3rpx solid var(--border-color);
+          color: var(--text-tertiary);
+          transition: all 200ms ease;
+          flex-shrink: 0;
+
+          &.checked {
+            background: var(--color-success);
+            border-color: var(--color-success);
+            color: var(--text-inverse);
+            animation: successPulse 600ms ease-out;
+          }
+        }
+
+        &.finished {
+          opacity: 0.5;
+
+          .event {
+            text-decoration: line-through;
+          }
+        }
+      }
+
+      .empty {
+        text-align: center;
+        color: var(--text-tertiary);
+        padding: 80rpx 32rpx;
+        font-size: $font-size-sm;
+      }
+    }
+  }
+
+  // iOS 26 风格的快速操作按钮
+  .action-buttons {
+    display: flex;
+    gap: 16rpx;
+    margin-bottom: 32rpx;
+
+    .action-btn {
+      flex: 1;
+      // height: 160rpx;
+      border-radius: 28rpx;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12rpx;
+      box-shadow: var(--shadow-md);
+      transition: all 200ms ease;
+      position: relative;
+      overflow: hidden;
+
+      &::after {
+        border: none;
+      }
+
+      .icon {
+        font-size: 64rpx;
+        filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.1));
+      }
+
+      .text {
+        font-weight: $font-weight-bold;
+        font-size: $font-size-sm;
+        color: var(--text-inverse);
+      }
+
+      &:active {
+        transform: scale(0.96);
+        opacity: 0.9;
+      }
+
+      &.diet {
+        background: linear-gradient(135deg, var(--color-primary) 0%, #0066CC 100%);
+      }
+
+      &.exercise {
+        background: linear-gradient(135deg, var(--color-secondary) 0%, #2BA84A 100%);
+      }
+
+      &.clean {
+        background: linear-gradient(135deg, #5AC8FA 0%, #4A9FD8 100%);
+      }
+    }
+  }
+
+  // iOS 26 风格的数据概览
+  .summary {
+    .section-title {
+      font-size: $font-size-lg;
+      font-weight: $font-weight-bold;
+      color: var(--text-primary);
+      margin-bottom: 16rpx;
+      padding-left: 8rpx;
+    }
+
+    .summary-cards {
+      display: flex;
+      gap: 16rpx;
+
+      .summary-card {
+        flex: 1;
+        background: var(--bg-card);
+        border-radius: 28rpx;
+        padding: 32rpx 24rpx;
+        text-align: center;
+        box-shadow: var(--shadow-sm);
+        transition: all 200ms ease;
+
+        &:active {
+          transform: translateY(-4rpx);
+          box-shadow: var(--shadow-md);
+        }
+
+        .icon {
+          display: block;
+          font-size: 56rpx;
+          margin-bottom: 16rpx;
+          filter: drop-shadow(0 2rpx 4rpx rgba(0, 0, 0, 0.05));
+        }
+
+        .label {
+          display: block;
+          font-size: $font-size-xs;
+          color: var(--text-secondary);
+          margin-bottom: 12rpx;
+          font-weight: $font-weight-medium;
+        }
+
+        .value {
+          display: block;
+          font-size: 48rpx;
+          font-weight: $font-weight-bold;
+          color: var(--color-primary);
+          margin-bottom: 8rpx;
+          letter-spacing: -1rpx;
+        }
+
+        .status {
+          display: block;
+          font-size: $font-size-xs;
+          color: var(--text-tertiary);
+        }
+      }
+    }
+  }
+}
